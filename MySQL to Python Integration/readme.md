@@ -1,177 +1,99 @@
-# 🛒 E-Commerce Customer Churn & Retention Analysis
-## MySQL to Python Integration Using VS Code
+# Python – E-Commerce Customer Churn & Retention Analysis
 
-## 📌 Project Overview
+## Project Overview
+This project analyzes e-commerce customer data using Python to understand customer churn, purchasing behavior, customer segmentation, and customer lifetime value.
 
-This project demonstrates how to connect a MySQL database with Python using Visual Studio Code (VS Code).
+Customer data is retrieved from a MySQL database and analyzed using Python libraries.
 
-Customer and order data stored in MySQL are imported into Python using SQLAlchemy and Pandas for further data analysis and business insights.
-
-The main objective is to retrieve structured data from MySQL, perform analysis using Python, and understand customer churn, retention, and purchasing behavior.
-
-## 🎯 Project Objectives
-
-- Connect MySQL database with Python.
-- Import SQL tables into Python.
-- Retrieve data using SQL queries.
-- Execute SQL queries directly from Python.
-- Filter and analyze customer records.
-- Perform customer churn and retention analysis.
-- Integrate database operations with Python.
-
-## 🛠️ Tools & Technologies
-
+## Tools & Technologies
 - Python
-- Visual Studio Code (VS Code)
-- MySQL
-- MySQL Workbench
 - Pandas
+- NumPy
+- Matplotlib
+- MySQL
 - SQLAlchemy
-- MySQL Connector
-- Jupyter Notebook (if used)
+- VS Code
 
-## 🔄 Project Workflow
+## Database Connection
+Connected Python with MySQL using SQLAlchemy and PyMySQL.
 
-1. Created and stored customer and order tables in MySQL.
-2. Installed the required Python libraries.
-3. Configured the MySQL database connection in VS Code.
-4. Connected Python to MySQL using SQLAlchemy.
-5. Imported SQL tables into Pandas DataFrames.
-6. Executed SQL queries from Python.
-7. Retrieved filtered customer and order information.
-8. Performed data analysis using Pandas.
+Retrieved customer records from the `1cust` table in the `ecommerce_churn` database.
 
-## 📦 Python Libraries
+## Analysis Performed
 
-```python
-pip install pandas sqlalchemy pymysql
-```
+### 1. Customer Churn Analysis
+- Total customers
+- Active customers
+- Churned customers
+- Churn percentage
 
-## 🔌 MySQL Database Connection
+### 2. Customer Spending Analysis
+- Total customer spending
+- Average spending
+- Average order count
+- Active vs. churned customer comparison
 
-```python
-import pandas as pd
-from sqlalchemy import create_engine, text
+### 3. Customer Segmentation
+Customers were classified using days since their last purchase:
 
-engine = create_engine(
-    "mysql+pymysql://username:password@localhost:3306/database_name"
-)
+| Segment | Condition |
+|---|---|
+| Recently Purchased | Below 30 days |
+| Inactive | 30–59 days |
+| At Risk | 60–89 days |
+| Highly Inactive | 90 days or more |
 
-print("Database connected successfully")
-```
+### 4. Customer Lifetime Value (CLV)
+Compared historical average customer spending and average orders between Active and Churned customers.
 
-## 📥 Import SQL Tables into Python
+### 5. Payment Method Analysis
+Compared Active and Churned customers by preferred payment method.
 
-### Import Customer Table
+### 6. Category-wise Churn Analysis
+Analyzed customer churn across product categories.
 
-```python
-query = "SELECT * FROM `1cust`"
-
-customers = pd.read_sql(query, engine)
-
-print(customers.head())
-```
-
-### Import Orders Table
-
-```python
-query = "SELECT * FROM `1orders`"
-
-orders = pd.read_sql(query, engine)
-
-print(orders.head())
-```
-
-## 🔍 Execute SQL Queries Using Python
-
-### Retrieve Customers by City
-
-```python
-query = text("""
-SELECT *
-FROM `1cust`
-WHERE city = :city
-""")
-
-df = pd.read_sql(
-    query,
-    engine,
-    params={"city": "New York"}
-)
-
-print(df.head())
-```
-
-### Retrieve Churned Customers
-
-```python
-query = """
-SELECT *
-FROM `1cust`
-WHERE churn_status = 'Churned'
-"""
-
-churned_customers = pd.read_sql(query, engine)
-
-print(churned_customers.head())
-```
-
-## 📊 Python Analysis
-
-After importing the SQL tables into Python, the following analysis can be performed:
-
-- Total customer analysis
-- Active and churned customer analysis
-- Customer retention rate
-- Customer churn rate
-- Customer distribution by city
-- Customer purchasing behavior
-- Sales and order analysis
-- Customer spending analysis
-
-## 📈 Key Project Results
+## Key Results
 
 | Metric | Result |
 |---|---:|
 | Total Customers | 2,500 |
 | Active Customers | 953 |
 | Churned Customers | 1,547 |
-| Retention Rate | 38.12% |
 | Churn Rate | 61.88% |
-| Total Orders | 38,214 |
+| Active Rate | 38.12% |
+| Average CLV – Active | ₹59,874.98 |
+| Average CLV – Churned | ₹57,390.45 |
 
-## 📁 Project Structure
+## Python Visualizations
+
+The project includes:
+- Customer Churn Distribution
+- Customer Segmentation
+- CLV Comparison
+- Payment Method Analysis
+- Category-wise Churn Analysis
+- Customer Churn Dashboard
+
+## Project Structure
 
 ```text
-E-Commerce-Customer-Churn-MySQL-to-Python/
-│
-├── SQL/
-│   └── Churn_Analysis.sql
-│
-├── Python/
-│   └── MySQL_to_Python_Analysis.py
-│
-├── Dataset/
-│   └── Cleaned_Customers_and_Orders.xlsx
-│
-├── Reports/
-│   └── Ecommerce_Churn_Final_Report.xlsx
-│
+Python/
+├── ecommrce.py
+├── Images/
+│   ├── churn_distribution.png
+│   ├── customer_segmentation.png
+│   ├── clv_comparison.png
+│   ├── payment_analysis.png
+│   ├── category_wise_churn.png
+│   └── customer_churn_dashboard.png
 └── README.md
 ```
 
-## 🏁 Conclusion
+## Business Insights
+- The customer churn rate is 61.88%.
+- Highly Inactive customers represent 62.20% of the customer base.
+- Active customers have higher average historical spending than churned customers.
+- Customer segmentation can help prioritize retention campaigns.
 
-This project demonstrates how to integrate MySQL with Python using VS Code.
-
-It showcases practical skills in database connectivity, SQL query execution, data extraction, Pandas DataFrame creation, and customer churn analysis.
-
----
-
-**Project:** E-Commerce Customer Churn & Retention Analysis  
-**Workflow:** MySQL → Python  
-**IDE:** Visual Studio Code  
-**Database:** MySQL  
-**Libraries:** Pandas, SQLAlchemy, PyMySQL  
-**Domain:** E-Commerce  
-**Author:** Ramya Krishna
+## Conclusion
+Python analysis provides insights into customer churn, spending behavior, and retention opportunities. These findings can support data-driven business decisions and customer retention strategies.
